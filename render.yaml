@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: secureexec
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn secureexec_server:app --bind 0.0.0.0:$PORT --workers 2 --timeout 30
+    envVars:
+      - key: EP_GUARD_URL
+        value: https://achillesalpha.onrender.com/ep/validate
+      - key: PAYMENT_WALLET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ACHILLES_AGENT_ID
+        sync: false
